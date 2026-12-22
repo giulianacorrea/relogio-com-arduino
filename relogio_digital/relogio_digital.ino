@@ -319,6 +319,10 @@ if(digitalRead(10)&&state2==1){
     state2=1;
     }
     switch(cnt){
+      case 0:
+      dg=0;  // fora do ajuste, os botoes + e - nao fazem nada
+      break;
+
       case 2:
       m=m+dg;
       dg=0;  if(m>59){
