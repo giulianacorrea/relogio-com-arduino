@@ -31,8 +31,17 @@ Durante o ajuste, a contagem fica parada. No display, o mês aparece antes do di
 | D6 | 6 |
 | D7 | 7 |
 | RW | GND |
+| VSS | GND |
+| VDD | 5 V |
+| V0 | Pino do meio do potenciômetro |
+| A (luz de fundo) | 5 V, com resistor de 330 Ω |
+| K (luz de fundo) | GND |
 
-O resistor de pull-down mantém o pino em 0 V enquanto o botão está solto.
+Os outros dois pinos do potenciômetro vão em 5 V e GND.
+
+Cada botão liga o pino do Arduino ao 5 V. O resistor de pull-down vai do mesmo pino ao GND.
+
+O resistor mantém o pino em 0 V enquanto o botão está solto. O projeto de base liga os botões de outro jeito (`INPUT_PULLUP`), então não use o esquema de lá para esta parte.
 
 ## Como rodar
 
