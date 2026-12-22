@@ -354,10 +354,7 @@ if(digitalRead(10)&&state2==1){
     if(mo<1){
       mo=12;}
     if(dt>l[mo]){
-    dt=1;
-    mo++;
-     mo=(1+(mo-1)%12);
-    }
+    dt=l[mo];}  // ex.: de 31 de janeiro para 29 de fevereiro
       break;
     }
   // Conta o tempo com millis(). Diferente do delay(), ele nao trava o programa
