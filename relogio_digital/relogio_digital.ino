@@ -315,7 +315,7 @@ void loop()
 if(digitalRead(10)&&state2==1){
      dg=-1;
      state2=0;
-    }else if(!digitalRead(10)&state2==0){
+    }else if(!digitalRead(10)&&state2==0){
     state2=1;
     }
     switch(cnt){
