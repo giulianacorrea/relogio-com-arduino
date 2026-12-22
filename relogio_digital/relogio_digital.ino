@@ -1,4 +1,9 @@
-
+// Relogio digital com Arduino e LCD 16x2, com hora, dia e mes.
+//
+// Feito no curso Robotica na Educacao, do projeto Aranoua (IFAM e Samsung),
+// a partir do codigo passado em aula.
+// Versao modificada de "Arduino Digital Clock", de Mohd Sohail (LGPL)
+// https://www.hackster.io/mohammadsohail0008/arduino-digital-clock-0e9c11
 
 // include the library
 #include <LiquidCrystal.h>
@@ -9,6 +14,10 @@ LiquidCrystal lcd(2,3,4,5,6,7);
 int s,m,h,a,d,state,state1,state2,dg,cnt,dt,mo;
 char months[13]={' ','1','2','3','4','5','6','7','8','9','o','n','d'};
 int l[13]={0,31,29,31,30,31,30,31,31,30,31,30,31};
+
+const unsigned long MEIO_SEGUNDO = 500;
+unsigned long ultimoTempo = 0;  // momento da ultima meia batida, em milissegundos
+bool pontosAcesos = true;       // os pontos piscam a cada meio segundo
 
 
 // the 8 arrays that form each segment of the custom numbers
@@ -306,10 +315,14 @@ void loop()
 if(digitalRead(10)&&state2==1){
      dg=-1;
      state2=0;
-    }else if(!digitalRead(10)&state2==0){
+    }else if(!digitalRead(10)&&state2==0){
     state2=1;
     }
     switch(cnt){
+      case 0:
+      dg=0;  // fora do ajuste, os botoes + e - nao fazem nada
+      break;
+
       case 2:
       m=m+dg;
       dg=0;  if(m>59){
@@ -326,14 +339,14 @@ if(digitalRead(10)&&state2==1){
     h=23;}
       break;
       
-     case 3:
+     case 4:  // dia
       dt=dt+dg;
       dg=0;if(dt>l[mo]){
     dt=l[mo];}
     if(dt<1){
       dt=1;}
       break;
-     case 4:
+     case 3:  // mes, ajustado antes do dia para o dia nao ser cortado
       mo=mo+dg;
       dg=0;if(mo>12){
     mo=1;
@@ -341,12 +354,25 @@ if(digitalRead(10)&&state2==1){
     if(mo<1){
       mo=12;}
     if(dt>l[mo]){
-    dt=1;
-    mo++;
-     mo=(1+(mo-1)%12);
-    }
+    dt=l[mo];}  // ex.: de 31 de janeiro para 29 de fevereiro
       break;
     }
+  // Conta o tempo com millis(). Diferente do delay(), ele nao trava o programa
+  // e nao acumula o atraso de cada volta do loop.
+  if (cnt == 0) {
+    if (millis() - ultimoTempo >= MEIO_SEGUNDO) {
+      ultimoTempo += MEIO_SEGUNDO;
+      pontosAcesos = !pontosAcesos;
+      if (!pontosAcesos) {
+        s++;
+      }
+    }
+  } else {
+    // Durante o ajuste, o relogio fica parado.
+    ultimoTempo = millis();
+    pontosAcesos = true;
+  }
+
   if(s>59){
     s=0;
     m++;
@@ -392,20 +418,15 @@ if(digitalRead(10)&&state2==1){
      lcd.print(dt/10);
   
      lcd.print(dt%10);
-        if(cnt==0){
-           s++;
-          lcd.setCursor(6, 0);
-      lcd.print(" ");
-       lcd.setCursor(6, 1);
-      lcd.print(" ");
-       lcd.setCursor(13,0);
-               lcd.print(" ");
-      delay(500);
-    lcd.setCursor(6, 0);
-      lcd.print(".");
-       lcd.setCursor(6, 1);
-      lcd.print(".");
-        lcd.setCursor(13,0);
-      lcd.print(":");
-      delay(500);
-       }}  
+
+  // Pontos que piscam entre a hora, os minutos e os segundos
+  lcd.setCursor(6, 0);
+  lcd.print(pontosAcesos ? "." : " ");
+  lcd.setCursor(6, 1);
+  lcd.print(pontosAcesos ? "." : " ");
+  lcd.setCursor(13, 0);
+  lcd.print(pontosAcesos ? ":" : " ");
+
+  // Pausa curta para o botao nao contar duas vezes no mesmo toque
+  delay(20);
+}
