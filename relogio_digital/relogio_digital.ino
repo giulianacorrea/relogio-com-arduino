@@ -2,7 +2,7 @@
 //
 // Feito no curso Robotica na Educacao, do projeto Aranoua (IFAM e Samsung),
 // a partir do codigo passado em aula.
-// Codigo de base: "Arduino Digital Clock", de Mohd Sohail (LGPL)
+// Versao modificada de "Arduino Digital Clock", de Mohd Sohail (LGPL)
 // https://www.hackster.io/mohammadsohail0008/arduino-digital-clock-0e9c11
 
 // include the library

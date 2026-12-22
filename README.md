@@ -54,7 +54,7 @@ O resistor mantém o pino em 0 V enquanto o botão está solto. O projeto de bas
 - O tempo passou a ser contado com `millis()` em vez de `delay()`. Em uma simulação de 24 horas, o atraso caiu de cerca de 20 minutos para menos de 1 segundo.
 - Os botões respondem a toques rápidos.
 - Os botões + e - não alteram mais nada fora do modo de ajuste.
-- Ajustar o mês a partir do dia 31 não pula mais o mês seguinte.
+- Ajustar o mês a partir do dia 31 não pula mais o mês seguinte, e o mês passou a ser ajustado antes do dia.
 
 As melhorias foram testadas em simulação no computador, ainda não na placa.
 
