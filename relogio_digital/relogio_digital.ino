@@ -15,6 +15,10 @@ int s,m,h,a,d,state,state1,state2,dg,cnt,dt,mo;
 char months[13]={' ','1','2','3','4','5','6','7','8','9','o','n','d'};
 int l[13]={0,31,29,31,30,31,30,31,31,30,31,30,31};
 
+const unsigned long MEIO_SEGUNDO = 500;
+unsigned long ultimoTempo = 0;  // momento da ultima meia batida, em milissegundos
+bool pontosAcesos = true;       // os pontos piscam a cada meio segundo
+
 
 // the 8 arrays that form each segment of the custom numbers
 byte bar1[8] = 
@@ -352,6 +356,22 @@ if(digitalRead(10)&&state2==1){
     }
       break;
     }
+  // Conta o tempo com millis(). Diferente do delay(), ele nao trava o programa
+  // e nao acumula o atraso de cada volta do loop.
+  if (cnt == 0) {
+    if (millis() - ultimoTempo >= MEIO_SEGUNDO) {
+      ultimoTempo += MEIO_SEGUNDO;
+      pontosAcesos = !pontosAcesos;
+      if (!pontosAcesos) {
+        s++;
+      }
+    }
+  } else {
+    // Durante o ajuste, o relogio fica parado.
+    ultimoTempo = millis();
+    pontosAcesos = true;
+  }
+
   if(s>59){
     s=0;
     m++;
@@ -397,20 +417,15 @@ if(digitalRead(10)&&state2==1){
      lcd.print(dt/10);
   
      lcd.print(dt%10);
-        if(cnt==0){
-           s++;
-          lcd.setCursor(6, 0);
-      lcd.print(" ");
-       lcd.setCursor(6, 1);
-      lcd.print(" ");
-       lcd.setCursor(13,0);
-               lcd.print(" ");
-      delay(500);
-    lcd.setCursor(6, 0);
-      lcd.print(".");
-       lcd.setCursor(6, 1);
-      lcd.print(".");
-        lcd.setCursor(13,0);
-      lcd.print(":");
-      delay(500);
-       }}  
+
+  // Pontos que piscam entre a hora, os minutos e os segundos
+  lcd.setCursor(6, 0);
+  lcd.print(pontosAcesos ? "." : " ");
+  lcd.setCursor(6, 1);
+  lcd.print(pontosAcesos ? "." : " ");
+  lcd.setCursor(13, 0);
+  lcd.print(pontosAcesos ? ":" : " ");
+
+  // Pausa curta para o botao nao contar duas vezes no mesmo toque
+  delay(20);
+}
