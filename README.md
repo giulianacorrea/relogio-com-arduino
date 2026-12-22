@@ -8,7 +8,7 @@ Este projeto foi criado como atividade do curso de Robótica na Educação do pr
 
 | Botão | Pino | O que faz |
 |---|---|---|
-| Modo | 8 | Passa para o próximo ajuste: hora, minuto, dia, mês e volta para o relógio |
+| Modo | 8 | Passa para o próximo ajuste: hora, minuto, mês, dia e volta para o relógio |
 | + | 9 | Aumenta o valor |
 | - | 10 | Diminui o valor |
 

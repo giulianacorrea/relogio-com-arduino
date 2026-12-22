@@ -339,14 +339,14 @@ if(digitalRead(10)&&state2==1){
     h=23;}
       break;
       
-     case 3:
+     case 4:  // dia
       dt=dt+dg;
       dg=0;if(dt>l[mo]){
     dt=l[mo];}
     if(dt<1){
       dt=1;}
       break;
-     case 4:
+     case 3:  // mes, ajustado antes do dia para o dia nao ser cortado
       mo=mo+dg;
       dg=0;if(mo>12){
     mo=1;
